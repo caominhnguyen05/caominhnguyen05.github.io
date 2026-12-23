@@ -1,67 +1,34 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
-import Script from "next/script";
+import { Overpass } from "next/font/google";
 import "./globals.css";
 import "./components/shared.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const headingFont = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
-  variable: "--font-heading",
-  display: "swap",
-});
+const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass", display: "swap" });
 
+const title = "Cao Minh Nguyen | AI & Backend Engineer";
 const description =
-  "Cao Minh Nguyen — CS graduate from TU Delft. Explore my software engineering experience, backend and full-stack projects, and education.";
+  "I'm a Computer Science graduate from TU Delft, with experience building reliable backend systems, full-stack web applications with AI workflows, and cloud-based services.";
 
 export const metadata: Metadata = {
-  title: "Cao Minh Nguyen",
+  title,
   description,
   metadataBase: new URL("https://caominhnguyen.vercel.app"),
   alternates: { canonical: "/" },
+  manifest: "/site.webmanifest",
   openGraph: {
-    title: "Cao Minh Nguyen",
+    title,
     description,
     url: "/",
     type: "website",
-    images: [{ url: "/profile-photo.jpg", alt: "Cao Minh Nguyen" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Hi, I'm Cao Minh Nguyen, AI Engineer Intern @ Vinsmart Future, next to a photo of me" }],
   },
-  other: { "page-type": "service", "site-kind": "other" },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      data-type="service"
-      data-radius="soft"
-      data-buttons="tonal"
-      suppressHydrationWarning
-    >
-      <head>
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-        {/* eslint-disable-next-line @next/next/no-css-tags -- The motion kit is served as an unmodified static asset. */}
-        <link rel="stylesheet" href="/assets/motion/motion.css" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)",
-          }}
-        />
-      </head>
-      <body className={`${inter.variable} ${headingFont.variable} antialiased`}>
-        {children}
-        <Script id="portfolio-motion" type="module" src="/assets/motion/motion.js" />
-        <Script id="portfolio-moments" type="module" src="/assets/moments/moments.js" />
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${overpass.variable} antialiased`}>{children}</body>
     </html>
   );
 }

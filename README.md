@@ -1,10 +1,10 @@
 # Cao Minh Nguyen — Portfolio
 
-Hi, this is the project for my personal portfolio website, which I built with Next.js, React, TypeScript, and Tailwind CSS.
+Hi, this is the project for my personal portfolio website, which I built with Next.js, React and TypeScript.
 
 The website shows my projects, working experience, education, and skill set. Feel free to reach out if you want to connect! 
 
-[Portfolio website](https://caominhnguyen05.github.io/)
+[Portfolio website](https://caominhnguyen.vercel.app/)
 
 ## Run locally
 
@@ -19,12 +19,12 @@ Development uses `.next-dev/`; production builds use `.next/`. Keeping these gen
 
 ## Repository structure
 
-- `src/app/`: page, layout, global styles, portfolio sections, and content data.
-- `src/components/ui/`: reusable UI components.
-- `src/lib/`: shared utilities.
-- `public/`: images, project screenshots, logos, and résumé.
-- `tests/`: browser tests and static preview server.
-- `docs/`: project documentation.
+- `src/app/data/`: all text on the site. Roles, projects and degrees each have an `id`, used as their link anchor.
+- `src/app/components/`: page sections and the line beside them (`track/`).
+- `cv/cv.html`: source of the downloadable CV. Run `npm run cv` after editing it.
+- `og/og.html`: source of the picture shown with shared links. Run `npm run og` after editing it.
+- `public/`: images and the CV.
+- `tests/`: browser tests. Run `npm run build`, then `npm run test:e2e`.
 
 ## Contact
 

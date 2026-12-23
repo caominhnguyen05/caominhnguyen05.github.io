@@ -1,133 +1,86 @@
 "use client";
 
 import "./nav-bar.css";
-
 import { useEffect, useRef, useState } from "react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FiMenu, FiX } from "react-icons/fi";
 import { profile } from "../../data/profile";
 
-const sections = ["Projects", "About", "Experience", "Education", "Contact"];
+const sections = ["About", "Experience", "Projects", "Skills", "Education", "Contact"];
 
 export default function Navbar() {
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
   const nav = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     let frame = 0;
-    const updateNavigation = () => {
+    const update = () => {
       frame = 0;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
       const current = [...sections].reverse().find((name) => {
         const section = document.getElementById(name.toLowerCase());
-        return section && section.getBoundingClientRect().top <= 180;
+        return section && section.getBoundingClientRect().top <= window.innerHeight * 0.4;
       });
-      const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 8;
-      setActive(atBottom ? "contact" : (current?.toLowerCase() ?? ""));
+      setActive(atBottom ? "Contact" : (current ?? ""));
     };
-    const scheduleUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateNavigation);
-    };
-    const onResize = () => {
-      if (window.innerWidth > 900) {
-        const focused = document.activeElement;
-        if (
-          focused === menuButton.current ||
-          nav.current?.querySelector("#mobile-navigation")?.contains(focused)
-        ) {
-          nav.current?.querySelector<HTMLAnchorElement>(".wordmark")?.focus();
-        }
-        setOpen(false);
-      }
-      scheduleUpdate();
-    };
+    const schedule = () => { frame ||= requestAnimationFrame(update); };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.key === "Escape" &&
-        menuButton.current?.getAttribute("aria-expanded") === "true"
-      ) {
+      if (event.key === "Escape" && menuButton.current?.getAttribute("aria-expanded") === "true") {
         setOpen(false);
-        menuButton.current?.focus();
+        menuButton.current.focus();
       }
     };
     const onPointerDown = (event: PointerEvent) => {
       if (!nav.current?.contains(event.target as Node)) setOpen(false);
     };
-    updateNavigation();
-    const resizeObserver = new ResizeObserver(scheduleUpdate);
-    resizeObserver.observe(document.body);
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", onResize);
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("pointerdown", onPointerDown);
     return () => {
-      window.cancelAnimationFrame(frame);
-      resizeObserver.disconnect();
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("pointerdown", onPointerDown);
     };
   }, []);
 
+  const links = sections.map((name) => (
+    <a
+      key={name}
+      href={`#${name.toLowerCase()}`}
+      aria-current={active === name ? "location" : undefined}
+      onClick={() => setOpen(false)}
+    >
+      {name}
+    </a>
+  ));
+
   return (
-    <header className="site-header nav">
+    <header className="site-header">
       <a className="skip-link" href="#main-content">Skip to content</a>
       <nav
-        className="navbar container wrap"
+        className="navbar container"
         aria-label="Main navigation"
         ref={nav}
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
         }}
       >
-        <a
-          href="#intro"
-          className="wordmark nav__logo"
-          aria-label="Cao Minh, back to top"
-          onClick={() => setOpen(false)}
-        >
-          <span>Cao Minh Nguyen</span>
-        </a>
-        <div className="desktop-nav">
-          {sections.map((name) => (
-            <a
-              key={name}
-              href={`#${name.toLowerCase()}`}
-              className={active === name.toLowerCase() ? "active" : ""}
-              aria-current={
-                active === name.toLowerCase() ? "location" : undefined
-              }
-            >
-              {name}
-            </a>
-          ))}
-        </div>
-        <div className="nav-actions nav__actions">
-          <a
-            className="nav-social"
-            href={profile.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile (opens in a new tab)"
-          >
-            <FaGithub />
-          </a>
-          <a
-            className="nav-social"
-            href={profile.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile (opens in a new tab)"
-          >
-            <FaLinkedinIn />
-          </a>
+        <a href="#intro" className="wordmark" onClick={() => setOpen(false)}>Cao Minh Nguyen</a>
+        <div className="nav-route">{links}</div>
+        <div className="nav-actions">
+          <a className="nav-icon" href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><FaGithub /></a>
+          <a className="nav-icon" href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><FaLinkedinIn /></a>
+          <a className="nav-cv" href={profile.cv} target="_blank" rel="noopener noreferrer">CV</a>
           <button
             ref={menuButton}
-            className="menu-toggle"
+            type="button"
+            className="nav-icon menu-toggle"
             aria-label={open ? "Close navigation" : "Open navigation"}
             aria-expanded={open}
             aria-controls="mobile-navigation"
@@ -136,24 +89,7 @@ export default function Navbar() {
             {open ? <FiX /> : <FiMenu />}
           </button>
         </div>
-        <div id="mobile-navigation" className="mobile-nav" hidden={!open}>
-          {sections.map((name) => (
-            <a
-              key={name}
-              href={`#${name.toLowerCase()}`}
-              aria-current={
-                active === name.toLowerCase() ? "location" : undefined
-              }
-              onClick={() => {
-                setOpen(false);
-                menuButton.current?.focus();
-              }}
-            >
-              {name}
-              <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
+        <div id="mobile-navigation" className="mobile-nav" hidden={!open}>{links}</div>
       </nav>
     </header>
   );

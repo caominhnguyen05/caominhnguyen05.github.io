@@ -1,43 +1,26 @@
-import "./education.css";
-import Image from "next/image";
 import { education } from "../../data/education";
-import SectionHeading from "../section-heading/section-heading";
+import Stop from "../track/stop";
 
 export default function Education() {
   return (
-    <section
-      id="education"
-      className="section"
-      aria-labelledby="education-heading"
-    >
-      <div className="container wrap">
-        <SectionHeading id="education-heading" title="where i've learned." />
-        <div className="education-list">
-          {education.map((item) => (
-            <article className="education-item" key={item.institution}>
-              <span className="education-icon">
-                <Image
-                  src={item.logo}
-                  alt={`${item.institution} logo`}
-                  width={56}
-                  height={56}
-                  className="education-logo"
-                />
-              </span>
-              <div>
-                <h3>
-                  <a href={item.website} target="_blank" rel="noopener noreferrer">
-                    {item.institution}
-                  </a>
-                </h3>
-                {item.faculty && <p>{item.faculty}</p>}
-                <p>{item.degree}</p>
-              </div>
-              <span className="education-years">{item.years}</span>
-            </article>
-          ))}
-        </div>
-      </div>
+    <section id="education" className="section" aria-labelledby="education-heading">
+      <h2 id="education-heading">Education</h2>
+      {education.map((item) => (
+        <article className="stop-row" id={item.id} key={item.id}>
+          <Stop />
+          <header>
+            <h3>{item.degree}</h3>
+            <p className="stop-org">
+              <a href={item.website} target="_blank" rel="noopener noreferrer">{item.institution}</a>
+            </p>
+            <p className="stop-meta">{item.period}</p>
+          </header>
+          <div className="points">
+            {item.result && <p><strong>{item.result}</strong></p>}
+            {item.details.map((detail) => <p key={detail}>{detail}</p>)}
+          </div>
+        </article>
+      ))}
     </section>
   );
 }

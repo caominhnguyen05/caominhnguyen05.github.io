@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Cao Minh Nguyen - CV</title>
+<style>
+  @page { size: A4; margin: 9mm 15mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font: 9.6pt/1.33 Calibri, Arial, sans-serif; color: #111; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 21pt; line-height: 1.1; }
+  .contact { margin: 2pt 0 6pt; }
+  h2 { margin: 8pt 0 3pt; padding-bottom: 1pt; border-bottom: .8pt solid #111; font-size: 11.5pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; margin-top: 4.5pt; }
+  .row span:last-child { white-space: nowrap; }
+  ul { padding-left: 12pt; }
+  .skills p { margin-top: 1.5pt; }
+</style>
+<h1>Cao Minh Nguyen</h1>
+<p class="contact"><a href="mailto:minhnc2005@gmail.com">minhnc2005@gmail.com</a> | <a href="https://caominhnguyen.vercel.app">caominhnguyen.vercel.app</a> | <a href="https://www.linkedin.com/in/caominh-nguyen/">linkedin.com/in/caominh-nguyen</a> | <a href="https://github.com/caominhnguyen05">github.com/caominhnguyen05</a></p>
+<p>AI Engineer Intern at Vinsmart Future and TU Delft Computer Science graduate (cum laude), with four previous internships building APIs and cloud services in Java, TypeScript and Python.</p>
+
+<h2>Education</h2>
+<div class="row"><span><b>Delft University of Technology</b>, BSc Computer Science and Engineering</span><span>Sep 2023 – Jun 2026</span></div>
+<ul><li>Cum laude, GPA 8.57/10. Specialised in data: Big Data Processing, Data Mining, Computational Intelligence</li></ul>
+<div class="row"><span><b>VinUniversity</b>, Applied AI Training Program (12 weeks)</span><span>Nov 2026 – present</span></div>
+<div class="row"><span><b>Vinschool The Harmony</b>, Cambridge International A Levels: A* Mathematics (97%), A* Computer Science (91%)</span><span>2021 – 2023</span></div>
+
+<h2>Experience</h2>
+<div class="row"><span><b>Vinsmart Future</b>, AI Engineer Intern, Hanoi</span><span>Dec 2026 – present</span></div>
+<div class="row"><span><b>FPT Software</b>, Backend Engineer Intern, Hanoi</span><span>Sep – Nov 2026</span></div>
+<ul>
+  <li>Delivered 15+ production REST APIs for a multi-tenant medical equipment platform with Java, Spring Boot, Keycloak and PostgreSQL</li>
+  <li>Built equipment alerts and notifications with near-real-time updates through long polling</li>
+</ul>
+<div class="row"><span><b>TU Delft</b>, Teaching Assistant, Big Data Processing, Delft</span><span>Sep – Nov 2025</span></div>
+<ul><li>Helped 30+ students build and debug distributed data applications with Apache Spark, Apache Flink and Scala</li></ul>
+<div class="row"><span><b>FPT Software</b>, Software Engineering Intern, Remote</span><span>Jun – Sep 2025</span></div>
+<ul>
+  <li>Built the serverless backend for a healthcare app that assesses patients' speech exercises and returns feedback in under 15 seconds</li>
+  <li>Deployed 10+ REST APIs on AWS (Lambda, API Gateway, DynamoDB) with Node.js, Cognito sign-in and Amazon Transcribe</li>
+</ul>
+<div class="row"><span><b>Dizconto</b>, Software Engineer Intern, Remote</span><span>May – Oct 2025</span></div>
+<ul>
+  <li>Moved the ticketing module from Django to NestJS microservices, cutting its codebase by about 30%</li>
+  <li>Integrated Asaas payments, handling failed and pending transactions so orders stay consistent</li>
+</ul>
+<div class="row"><span><b>RET (Rotterdam public transport)</b>, Software Engineer Intern, Rotterdam</span><span>Apr – Jun 2025</span></div>
+<ul>
+  <li>Built 20+ REST APIs with Java, Spring Boot and PostgreSQL for a dashboard mapping 80+ business processes, replacing spreadsheets and manual diagrams</li>
+  <li>Designed the relational schema that traces how a change in one process affects others; worked in an Agile team of five</li>
+</ul>
+
+<h2>Projects</h2>
+<div class="row"><span><b>AI Ultrasound Reporting Assistant</b> (<a href="https://ai-ultrasound-frontend.vercel.app">live site</a>)</span><span>Dec 2026</span></div>
+<ul>
+  <li>Built and deployed an app that turns a doctor's dictation into a heart-scan report, with Next.js, FastAPI, PostgreSQL, Whisper, an LLM and AWS S3</li>
+  <li>Linked every value to its source words and flagged unverified ones; filled 53 of 56 fields correctly across three synthetic test exams</li>
+</ul>
+<div class="row"><span><b>AI Nutrition Assistant</b> (team project)</span><span>Nov – Dec 2026</span></div>
+<ul>
+  <li>Combined an LLM with a mathematical optimiser (MILP) to plan weekly meals for people with diabetes, raising the pass rate from 53% to 92% on a 36-run development benchmark and cutting cost per valid plan about 59 times</li>
+  <li>Built the patient and clinician screens for planning, weekly tracking and approval</li>
+</ul>
+<div class="row"><span><b>LLM-based Test Generation</b>, bachelor's thesis, graded 8.5/10 (<a href="https://github.com/caominhnguyen05/llm-test-generation">GitHub</a>)</span><span>Apr – Jun 2026</span></div>
+<ul>
+  <li>Built a Python pipeline that generates, runs and repairs unit tests across 34 Java libraries and 350 classes</li>
+  <li>Reached 80.5% median line coverage with DeepSeek V4 Flash, against 68.2% for EvoSuite, an established test generator</li>
+</ul>
+<div class="row"><span><b>Support Triage Agent</b>, HackerRank hackathon, top 30% of 1,349 entrants (<a href="https://github.com/caominhnguyen05/support-agent-hackerrank-orchestrate">GitHub</a>)</span><span>May 2026</span></div>
+<ul><li>Built a RAG pipeline over 150+ help articles that escalates sensitive or low-confidence tickets to a person</li></ul>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> Java, Python, TypeScript, JavaScript, SQL, Scala</p>
+  <p><b>Backend and data:</b> Spring Boot, NestJS, Node.js, FastAPI, REST APIs, microservices, PostgreSQL, DynamoDB, Apache Spark, Apache Flink</p>
+  <p><b>Cloud and tools:</b> AWS (Lambda, API Gateway, Cognito, Transcribe), Docker, CI/CD, Git, Linux, Maven, JUnit</p>
+  <p><b>AI:</b> agents, RAG, embeddings, evaluation, guardrails &nbsp; <b>Frontend:</b> React, Next.js</p>
+  <p><b>Spoken:</b> English (IELTS Academic 7.5), Vietnamese (native)</p>
+</div>
+</html>
