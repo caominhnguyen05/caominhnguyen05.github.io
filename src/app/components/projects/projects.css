@@ -56,6 +56,11 @@
   padding-block: 4px 48px;
 }
 .project-media { display: grid; align-content: start; gap: 20px; }
+/* Full pictures only download once their project is opened. The transition keeps them in place while it closes. */
+@media (scripting: enabled) {
+  .project-media img { transition: display .25s allow-discrete; }
+  .project[data-state="closed"] .project-media img { display: none; }
+}
 
 .built-with { border-block: 1px solid var(--rule); padding-block: 8px; }
 .built-with div { display: grid; grid-template-columns: 8.25rem minmax(0, 1fr); align-items: baseline; gap: 12px; padding-block: 5px; line-height: 1.4; }
