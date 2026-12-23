@@ -23,6 +23,7 @@ Development uses `.next-dev/`; production builds use `.next/`. Keeping these gen
 - `src/app/components/`: page sections and the line beside them (`track/`).
 - `cv/cv.html`: source of the downloadable CV. Run `npm run cv` after editing it.
 - `og/og.html`: source of the picture shown with shared links. Run `npm run og` after editing it.
+- `public/projects/`: full project pictures, as WebP. Run `npm run thumbs` after adding or changing one, to update the small versions in `thumbs/`.
 - `public/`: images and the CV.
 - `tests/`: browser tests. Run `npm run build`, then `npm run test:e2e`.
 

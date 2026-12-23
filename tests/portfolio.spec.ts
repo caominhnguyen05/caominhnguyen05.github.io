@@ -86,6 +86,19 @@ test("a closed project still shows its picture, summary and languages", async ({
   }
 });
 
+test("full pictures download only when a project is opened", async ({ page }) => {
+  const full: string[] = [];
+  page.on("request", (r) => { if (/\/projects\/[^/]+\.webp$/.test(r.url())) full.push(new URL(r.url()).pathname); });
+  await page.goto("/");
+  for (const thumb of await page.locator(".project-thumb img").all()) {
+    await thumb.scrollIntoViewIfNeeded();
+    await expect.poll(() => thumb.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+  }
+  expect(full).toEqual([]);
+  await page.locator("#thesis").getByRole("button").click();
+  await expect.poll(() => full).toEqual(["/projects/thesis-poster.webp"]);
+});
+
 test("projects open and close on their own, by click and by keyboard", async ({ page }) => {
   await page.goto("/");
   const thesis = page.locator("#thesis");

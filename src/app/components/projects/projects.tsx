@@ -48,7 +48,12 @@ function Chart({ chart }: { chart: ResultChart }) {
 function Picture({ image, thumbnail }: { image: Project["image"]; thumbnail?: boolean }) {
   return (
     <div className={image.width / image.height < 1.3 ? "shot-frame shot-frame--window" : "shot-frame"}>
-      <Image src={image.src} alt={thumbnail ? "" : image.alt} width={image.width} height={image.height} />
+      <Image
+        src={thumbnail ? image.src.replace("/projects/", "/projects/thumbs/") : image.src}
+        alt={thumbnail ? "" : image.alt}
+        width={image.width}
+        height={image.height}
+      />
     </div>
   );
 }
