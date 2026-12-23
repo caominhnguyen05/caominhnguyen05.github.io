@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     description,
     url: "/",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Hi, I'm Cao Minh Nguyen, TU Delft Computer Science graduate" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Hi, I'm Cao Minh Nguyen, AI Engineer Intern @ Vinsmart Future, next to a photo of me" }],
   },
   twitter: { card: "summary_large_image" },
 };

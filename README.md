@@ -22,6 +22,7 @@ Development uses `.next-dev/`; production builds use `.next/`. Keeping these gen
 - `src/app/data/`: all text on the site. Roles, projects and degrees each have an `id`, used as their link anchor.
 - `src/app/components/`: page sections and the line beside them (`track/`).
 - `cv/cv.html`: source of the downloadable CV. Run `npm run cv` after editing it.
+- `og/og.html`: source of the picture shown with shared links. Run `npm run og` after editing it.
 - `public/`: images and the CV.
 - `tests/`: browser tests. Run `npm run build`, then `npm run test:e2e`.
 
