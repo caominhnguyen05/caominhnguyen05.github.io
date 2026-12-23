@@ -1,3 +1,4 @@
 .footer { background: var(--signal); }
 .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 14px 20px; border-top: 1px solid var(--ink); }
-.footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.to-top { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 1.5rem; }
+.to-top:hover { background: var(--accent); }

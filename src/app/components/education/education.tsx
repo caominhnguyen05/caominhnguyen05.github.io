@@ -6,8 +6,8 @@ export default function Education() {
     <section id="education" className="section" aria-labelledby="education-heading">
       <h2 id="education-heading">Education</h2>
       {education.map((item) => (
-        <article className="stop-row" id={item.id} key={item.id} data-lines={item.lines.join(" ") || undefined}>
-          <Stop lines={item.lines} />
+        <article className="stop-row" id={item.id} key={item.id}>
+          <Stop />
           <header>
             <h3>{item.degree}</h3>
             <p className="stop-org">

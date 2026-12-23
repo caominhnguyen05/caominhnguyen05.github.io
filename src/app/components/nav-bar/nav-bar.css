@@ -23,7 +23,7 @@
 .nav-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; font-size: 1.2rem; }
 .nav-icon:hover { background: var(--wash); }
 .nav-cv { display: grid; place-items: center; min-height: 40px; margin-left: 8px; padding-inline: 18px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 700; }
-.nav-cv:hover { background: var(--line-b); }
+.nav-cv:hover { background: var(--accent); }
 .menu-toggle, .mobile-nav { display: none; }
 
 @media (max-width: 1099px) {

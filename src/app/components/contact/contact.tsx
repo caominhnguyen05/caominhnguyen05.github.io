@@ -5,14 +5,9 @@ export default function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-heading">
       <div className="container contact-inner">
-        {/* The three tracks arrive from the page above and meet at one last stop. */}
-        <svg className="contact-tracks" viewBox="0 0 48 190" aria-hidden="true">
-          <path stroke="var(--line-d)" d="M40 0 V70 L24 86 V160" />
-          <path stroke="var(--line-a)" d="M8 0 V70 L24 86 V160" />
-          <path stroke="var(--line-b)" d="M24 0 V160" />
-          <circle cx="24" cy="162" r="18" />
-        </svg>
-        <h2 id="contact-heading">Next stop: your team?</h2>
+        {/* The line down the page ends here. */}
+        <span className="contact-line" aria-hidden="true" />
+        <h2 id="contact-heading">Let&apos;s connect</h2>
         <p>
           I&apos;m looking for a graduate or junior software engineering role in the Netherlands
           or elsewhere in Europe. Email is the quickest way to reach me.

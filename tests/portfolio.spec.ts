@@ -35,26 +35,15 @@ test("nothing overflows sideways", async ({ page }) => {
 test("name, role and CV are visible without scrolling", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByText("Backend software engineer and TU Delft")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText("TU Delft Computer Science graduate")).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole("link", { name: "View my CV" }).first()).toBeInViewport({ ratio: 1 });
 });
 
-test("choosing a line highlights its stops and can be undone", async ({ page }) => {
+test("the arrow at the bottom returns to the top", async ({ page }) => {
   await page.goto("/");
-  const ai = page.getByRole("button", { name: "AI", exact: true });
-  await ai.click();
-  await expect(ai).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#ret")).toHaveCSS("opacity", "0.22");
-  await expect(page.locator("#thesis")).toHaveCSS("opacity", "1");
-  await page.locator("#thesis").scrollIntoViewIfNeeded();
-  await page.getByRole("button", { name: /Show all/ }).click();
-  await expect(page.locator("#ret")).toHaveCSS("opacity", "1");
-});
-
-test("a station jumps to its entry", async ({ page }) => {
-  await page.goto("/");
-  await page.locator('.route-map a[href="#ultrasound-assistant"]:visible').click();
-  await expect(page.locator("#ultrasound-assistant h3")).toBeInViewport();
+  await expect(page.locator("#contact-heading")).toHaveText("Let's connect");
+  await page.getByRole("link", { name: "Back to top" }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });
 
 test("the small-screen menu opens, closes and navigates", async ({ page, isMobile }) => {
@@ -67,4 +56,16 @@ test("the small-screen menu opens, closes and navigates", async ({ page, isMobil
   await page.locator("#mobile-navigation").getByRole("link", { name: "Education" }).click();
   await expect(page.locator("#education-heading")).toBeInViewport();
   await expect(page.locator("#mobile-navigation")).toBeHidden();
+});
+
+test("every project shows a loaded picture and its languages", async ({ page }) => {
+  await page.goto("/");
+  const projects = page.locator("#projects article");
+  await expect(projects).toHaveCount(6);
+  for (const project of await projects.all()) {
+    const picture = project.locator(".shot img");
+    await picture.scrollIntoViewIfNeeded();
+    await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+    await expect(project.locator(".languages span").first()).toBeVisible();
+  }
 });

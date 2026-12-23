@@ -6,13 +6,15 @@
   --rule: #c9d4e3;
   --ink: #0a1f44;
   --muted: #475673;
-  /* The three lines; checked for colour-blind separation as a set */
-  --line-a: #e0402f;
-  --line-b: #1261d6;
-  --line-d: #00936b;
-  /* Dutch railway signage yellow, kept for the next stop */
+  /* Hover and focus */
+  --accent: #1261d6;
+  /* The main bar in a result chart */
+  --highlight: #e0402f;
+  /* Dutch railway signage yellow, kept for the contact section */
   --signal: #ffc917;
   --nav-height: 68px;
+  /* Space between the line down the page and the text beside it */
+  --rail-gap: clamp(38px, 5.5vw, 76px);
   --page-margin: clamp(20px, 5vw, 88px);
 }
 
@@ -26,7 +28,7 @@ body {
 }
 button { cursor: pointer; }
 ::selection { background: var(--signal); color: var(--ink); }
-:focus-visible { outline: 3px solid var(--line-b); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 main:focus { outline: none; }
 
 .container { width: min(1264px, calc(100% - 2 * var(--page-margin))); max-width: none; margin-inline: auto; }

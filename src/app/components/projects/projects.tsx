@@ -1,20 +1,23 @@
 import "./projects.css";
 import Image from "next/image";
 import { featuredProjects, moreProjects } from "../../data/projects";
-import type { ProjectLink, ResultChart } from "../../types";
+import type { Project, ResultChart } from "../../types";
 import Emphasis from "../emphasis";
 import Stop from "../track/stop";
 
-function Links({ links, title }: { links: ProjectLink[]; title: string }) {
-  if (!links.length) return null;
+function BuiltWith({ project }: { project: Project }) {
   return (
-    <p className="project-links">
-      {links.map(({ label, href }) => (
-        <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${title}`}>
-          {label}
-        </a>
+    <dl className="built-with" aria-label="Built with">
+      <div>
+        <dt>{project.languages.length > 1 ? "Languages" : "Language"}</dt>
+        <dd className="languages">
+          {project.languages.map((language) => <span key={language}>{language}</span>)}
+        </dd>
+      </div>
+      {project.tools.map(([group, names]) => (
+        <div key={group}><dt>{group}</dt><dd>{names}</dd></div>
       ))}
-    </p>
+    </dl>
   );
 }
 
@@ -40,46 +43,52 @@ function Chart({ chart }: { chart: ResultChart }) {
   );
 }
 
+function ProjectEntry({ project, compact }: { project: Project; compact?: boolean }) {
+  const { image } = project;
+  return (
+    <article className={compact ? "project project--compact" : "project"} id={project.id}>
+      <Stop />
+      <header className="project-head">
+        <h3>{project.title}</h3>
+        <p className="stop-meta">{project.period}</p>
+        <p className="project-summary">{project.summary}</p>
+      </header>
+      <div className="project-media">
+        <figure className="shot">
+          <div className={image.width / image.height < 1.3 ? "shot-frame shot-frame--window" : "shot-frame"}>
+            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} />
+          </div>
+          {image.caption && <figcaption>{image.caption}</figcaption>}
+        </figure>
+        {project.chart && <Chart chart={project.chart} />}
+      </div>
+      <div className="project-body">
+        <BuiltWith project={project} />
+        {project.points && (
+          <ul className="points">
+            {project.points.map((point) => <li key={point}><Emphasis text={point} /></li>)}
+          </ul>
+        )}
+        {project.links.length > 0 && (
+          <p className="project-links">
+            {project.links.map(({ label, href }) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${project.title}`}>
+                {label}
+              </a>
+            ))}
+          </p>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function Projects() {
   return (
     <section id="projects" className="section" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
-      {featuredProjects.map((project) => (
-        <article className="feature" id={project.id} key={project.id} data-lines={project.lines.join(" ")}>
-          <Stop lines={project.lines} />
-          <div>
-            <h3>{project.title}</h3>
-            <p className="stop-meta">{project.period}</p>
-            <p className="feature-summary">{project.summary}</p>
-            <ul className="points">
-              {project.points?.map((point) => <li key={point}><Emphasis text={point} /></li>)}
-            </ul>
-            <p className="stack">{project.stack.join(", ")}</p>
-            <Links links={project.links} title={project.title} />
-          </div>
-          {project.image && (
-            <figure className="shot">
-              <Image src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} />
-              <figcaption>{project.image.caption}</figcaption>
-            </figure>
-          )}
-          {project.chart && <Chart chart={project.chart} />}
-        </article>
-      ))}
-      {moreProjects.map((project) => (
-        <article className="stop-row" id={project.id} key={project.id} data-lines={project.lines.join(" ")}>
-          <Stop lines={project.lines} />
-          <header>
-            <h3>{project.title}</h3>
-            <p className="stop-meta">{project.period}</p>
-          </header>
-          <div>
-            <p className="row-summary">{project.summary}</p>
-            <p className="stack">{project.stack.join(", ")}</p>
-            <Links links={project.links} title={project.title} />
-          </div>
-        </article>
-      ))}
+      {featuredProjects.map((project) => <ProjectEntry key={project.id} project={project} />)}
+      {moreProjects.map((project) => <ProjectEntry key={project.id} project={project} compact />)}
     </section>
   );
 }

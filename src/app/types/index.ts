@@ -1,10 +1,6 @@
-/** The three lines on the map: AI, Backend and Data. */
-export type LineId = "A" | "B" | "D";
-
 interface Stop {
-  /** Anchor used by the map, e.g. "ret" for #ret. */
+  /** Anchor of the entry, e.g. "ret" for #ret. */
   id: string;
-  lines: LineId[];
 }
 
 export interface Education extends Stop {
@@ -43,8 +39,11 @@ export interface Project extends Stop {
   period: string;
   summary: string;
   points?: string[];
-  stack: string[];
+  /** Shown first, as solid chips: the quickest thing to scan for. */
+  languages: string[];
+  /** The rest of the stack, grouped, e.g. ["Data", "PostgreSQL"]. */
+  tools: [group: string, names: string][];
   links: ProjectLink[];
-  image?: { src: string; alt: string; width: number; height: number; caption: string };
+  image: { src: string; alt: string; width: number; height: number; caption?: string };
   chart?: ResultChart;
 }

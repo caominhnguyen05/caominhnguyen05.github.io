@@ -8,8 +8,8 @@ export default function Experience() {
     <section id="experience" className="section" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Experience</h2>
       {experiences.map((job) => (
-        <article className="stop-row" id={job.id} key={job.id} data-lines={job.lines.join(" ")}>
-          <Stop lines={job.lines} />
+        <article className="stop-row" id={job.id} key={job.id}>
+          <Stop />
           <header>
             <h3>{job.role}</h3>
             <p className="stop-org">

@@ -3,7 +3,6 @@ import { Experience } from "../types";
 export const experiences: Experience[] = [
   {
     id: "fpt-2026",
-    lines: ["B"],
     role: "Backend Engineer Intern",
     company: "FPT Software",
     companyUrl: "https://fptsoftware.com/en",
@@ -17,7 +16,6 @@ export const experiences: Experience[] = [
   },
   {
     id: "teaching-assistant",
-    lines: ["D"],
     role: "Teaching Assistant, Big Data Processing",
     company: "TU Delft",
     companyUrl: "https://www.tudelft.nl/en/",
@@ -31,7 +29,6 @@ export const experiences: Experience[] = [
   },
   {
     id: "fpt-2025",
-    lines: ["A", "B"],
     role: "Software Engineering Intern",
     company: "FPT Software",
     companyUrl: "https://fptsoftware.com/en",
@@ -45,7 +42,6 @@ export const experiences: Experience[] = [
   },
   {
     id: "dizconto",
-    lines: ["B"],
     role: "Software Engineer Intern",
     company: "Dizconto",
     companyUrl: "https://www.dizconto.com/",
@@ -59,7 +55,6 @@ export const experiences: Experience[] = [
   },
   {
     id: "ret",
-    lines: ["B"],
     role: "Software Engineer Intern",
     company: "RET, Rotterdam's public transport operator",
     companyUrl: "https://www.ret.nl/en/",

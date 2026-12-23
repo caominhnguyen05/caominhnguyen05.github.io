@@ -21,5 +21,5 @@
   font-weight: 700;
 }
 .button-primary { background: var(--ink); color: #fff; }
-.button-primary:hover { border-color: var(--line-b); background: var(--line-b); }
+.button-primary:hover { border-color: var(--accent); background: var(--accent); }
 .button-outline:hover { background: var(--ink); color: #fff; }

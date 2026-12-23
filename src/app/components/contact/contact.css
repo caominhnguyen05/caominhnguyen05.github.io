@@ -1,8 +1,7 @@
 .contact { background: var(--signal); }
-.contact-inner { position: relative; padding: 118px 0 72px 116px; }
-.contact-tracks { position: absolute; top: 0; left: 0; width: 48px; height: 190px; overflow: visible; }
-.contact-tracks path { fill: none; stroke-width: 6; }
-.contact-tracks circle { fill: #fff; stroke: var(--ink); stroke-width: 7; }
+.contact-inner { position: relative; padding: 96px 0 72px var(--rail-gap); }
+.contact-line { position: absolute; top: 0; left: 8px; width: 4px; height: calc(96px + .5 * clamp(2.5rem, 6.4vw, 5.75rem)); background: var(--ink); }
+.contact-line::after { content: ""; position: absolute; bottom: -16px; left: -14px; width: 32px; height: 32px; border: 6px solid var(--ink); border-radius: 50%; background: #fff; }
 .contact h2 { font-size: clamp(2.5rem, 6.4vw, 5.75rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
 .contact p { max-width: 56ch; margin-top: 22px; font-size: 1.25rem; line-height: 1.5; }
 .contact-email {
@@ -17,4 +16,3 @@
 }
 .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .contact .button-outline { border-color: var(--ink); }
-@media (max-width: 760px) { .contact-inner { padding: 124px 0 56px 62px; } }

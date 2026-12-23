@@ -7,7 +7,7 @@ const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass", dis
 
 const title = "Cao Minh Nguyen, backend software engineer";
 const description =
-  "TU Delft Computer Science graduate (cum laude) with four software internships. See my backend and AI work, laid out as a transit map.";
+  "TU Delft Computer Science graduate (cum laude) with four software internships. See my backend and AI projects, experience and CV.";
 
 export const metadata: Metadata = {
   title,
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     description,
     url: "/",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Cao Minh Nguyen's career as a transit map" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Hi, I'm Cao Minh Nguyen, TU Delft Computer Science graduate" }],
   },
   twitter: { card: "summary_large_image" },
 };

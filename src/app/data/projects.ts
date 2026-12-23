@@ -3,7 +3,6 @@ import { Project } from "../types";
 export const featuredProjects: Project[] = [
   {
     id: "ultrasound-assistant",
-    lines: ["A", "B"],
     title: "AI Ultrasound Reporting Assistant",
     period: "Dec 2026",
     summary:
@@ -13,21 +12,25 @@ export const featuredProjects: Project[] = [
       "Every value links back to the words it came from, and anything unverified is **flagged for the doctor**.",
       "Filled **53 of 56 fields** correctly across three synthetic test exams.",
     ],
-    stack: ["Next.js", "FastAPI", "PostgreSQL", "Whisper", "OpenRouter", "Auth0", "AWS S3"],
+    languages: ["TypeScript", "Python"],
+    tools: [
+      ["Frameworks", "Next.js, FastAPI"],
+      ["AI", "Whisper speech-to-text, LLM via OpenRouter"],
+      ["Data and cloud", "PostgreSQL, AWS S3, Auth0, Docker"],
+    ],
     links: [
       { label: "Live site (in Vietnamese)", href: "https://ai-ultrasound-frontend.vercel.app" },
     ],
     image: {
-      src: "/projects/ultrasound.webp",
-      alt: "The ultrasound app: dictated recordings on the left, and on the right a report form with each measurement linked to its recording",
-      width: 1400,
-      height: 875,
-      caption: "Dictation on the left, the report it fills on the right. Demo prototype with synthetic patient data.",
+      src: "/projects/ultrasound-landing.webp",
+      alt: "Landing page of the ultrasound app: a doctor at an ultrasound machine, with the headline Dictate the scan, the report fills itself",
+      width: 1440,
+      height: 900,
+      caption: "Landing page, translated for this picture. A demo prototype that uses synthetic patient data.",
     },
   },
   {
     id: "nutrition-assistant",
-    lines: ["A", "B"],
     title: "AI Nutrition Assistant",
     period: "Nov – Dec 2026",
     summary:
@@ -37,8 +40,20 @@ export const featuredProjects: Project[] = [
       "That raised the pass rate from **53% to 92%** and made each valid plan about **59 times cheaper**.",
       "Built the patient and clinician screens for planning, weekly tracking and approval.",
     ],
-    stack: ["FastAPI", "LangGraph", "SciPy", "PostgreSQL", "Next.js"],
+    languages: ["Python", "TypeScript"],
+    tools: [
+      ["Frameworks", "FastAPI, Next.js"],
+      ["AI", "LangGraph, SciPy optimiser"],
+      ["Data and cloud", "PostgreSQL, Auth0, Docker"],
+    ],
     links: [],
+    image: {
+      src: "/projects/nutrition-landing.webp",
+      alt: "Landing page of the NutriAI meal planner, showing its three steps: enter ingredients, expert review, approved plan",
+      width: 1440,
+      height: 900,
+      caption: "Landing page, translated for this picture. The code is in a private team repository.",
+    },
     chart: {
       title: "Meal plans that met every requirement",
       note: "36 runs each on the same development benchmark.",
@@ -50,7 +65,6 @@ export const featuredProjects: Project[] = [
   },
   {
     id: "thesis",
-    lines: ["A"],
     title: "Can LLMs write useful tests for Java libraries?",
     period: "Bachelor's thesis, Apr – Jun 2026",
     summary:
@@ -60,18 +74,30 @@ export const featuredProjects: Project[] = [
       "Feeding compiler errors back to a local model raised compilation success from **44% to 58%** in a 20-library pilot.",
       "With a stronger model, the pipeline beat EvoSuite, an established test generator, on median line coverage.",
     ],
-    stack: ["Python", "Java", "Maven", "JUnit", "JaCoCo", "Ollama"],
+    languages: ["Python", "Java"],
+    tools: [
+      ["Testing", "JUnit, JaCoCo, Maven"],
+      ["AI", "Ollama, OpenRouter"],
+    ],
     links: [
+      { label: "Paper (TU Delft repository)", href: "https://repository.tudelft.nl/record/uuid:0a3ad840-f579-48cc-84db-3bc4c5a5da94" },
       { label: "Code on GitHub", href: "https://github.com/caominhnguyen05/llm-test-generation" },
+      { label: "Full poster", href: "/projects/thesis-poster.webp" },
       { label: "Archived release", href: "https://doi.org/10.5281/zenodo.20718478" },
     ],
+    image: {
+      src: "/projects/thesis-poster.webp",
+      alt: "My TU Delft thesis poster, with the pipeline diagram and coverage results",
+      width: 2245,
+      height: 1587,
+    },
     chart: {
       title: "Median line coverage",
-      note: "34 Java libraries, up to two repair attempts for each LLM.",
+      note: "My pipeline with two LLMs, against EvoSuite, on 34 Java libraries.",
       bars: [
-        { label: "My pipeline, DeepSeek V4 Flash", value: 80.5, display: "80.5%", highlight: true },
+        { label: "DeepSeek V4 Flash", value: 80.5, display: "80.5%", highlight: true },
         { label: "EvoSuite", value: 68.2, display: "68.2%" },
-        { label: "My pipeline, Qwen2.5-Coder 7B", value: 28.1, display: "28.1%" },
+        { label: "Qwen2.5-Coder 7B", value: 28.1, display: "28.1%" },
       ],
     },
   },
@@ -80,39 +106,67 @@ export const featuredProjects: Project[] = [
 export const moreProjects: Project[] = [
   {
     id: "support-agent",
-    lines: ["A"],
     title: "Support Triage Agent",
     period: "May 2026",
     summary:
       "Answers support tickets from 150+ help articles and passes sensitive or uncertain ones to a person. Top 30% of 1,349 entrants in a HackerRank hackathon.",
-    stack: ["Python", "RAG", "ChromaDB", "OpenAI"],
+    languages: ["Python"],
+    tools: [
+      ["AI", "OpenAI, RAG, scikit-learn"],
+      ["Data", "ChromaDB"],
+    ],
     links: [
       { label: "Code on GitHub", href: "https://github.com/caominhnguyen05/support-agent-hackerrank-orchestrate" },
     ],
+    image: {
+      src: "/projects/support-agent.webp",
+      alt: "Terminal output of the agent answering one support ticket and escalating a payment ticket to a person",
+      width: 1440,
+      height: 900,
+      caption: "Saved results from a run, in the format the program prints.",
+    },
   },
   {
     id: "cs-revision",
-    lines: ["B"],
     title: "CS Revision Platform",
     period: "Sep 2025",
     summary:
       "Past papers, notes and syllabuses in one place for the students I tutor, with accounts and progress tracking.",
-    stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    languages: ["TypeScript"],
+    tools: [
+      ["Frameworks", "Next.js, Tailwind CSS, Better Auth"],
+      ["Data", "PostgreSQL, Prisma"],
+    ],
     links: [
       { label: "Live site", href: "https://cs-revision.vercel.app/" },
       { label: "Code on GitHub", href: "https://github.com/caominhnguyen05/cs-revision-web" },
     ],
+    image: {
+      src: "/projects/cs-revision.webp",
+      alt: "Home page of the CS revision site, with past papers, books, syllabus and revision notes",
+      width: 1440,
+      height: 900,
+    },
   },
   {
     id: "bill-splitter",
-    lines: ["B"],
     title: "Bill Splitter",
     period: "Feb – Apr 2024",
     summary:
       "A desktop app for sharing group expenses that settles everyone's debts in as few payments as possible. Built in a team of five.",
-    stack: ["Java", "Spring Boot", "JavaFX"],
+    languages: ["Java"],
+    tools: [
+      ["Frameworks", "Spring Boot, JavaFX"],
+      ["Data", "H2, JPA"],
+    ],
     links: [
       { label: "Code on GitHub", href: "https://github.com/caominhnguyen05/splitty_manage_expenses" },
     ],
+    image: {
+      src: "/projects/bill-splitter.webp",
+      alt: "The Bill Splitter app showing the participants and expenses of a group event",
+      width: 856,
+      height: 805,
+    },
   },
 ];

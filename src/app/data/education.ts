@@ -3,7 +3,6 @@ import { Education } from "../types";
 export const education: Education[] = [
   {
     id: "vinuni",
-    lines: ["A"],
     institution: "VinUniversity",
     website: "https://vinuni.edu.vn/",
     degree: "Applied AI Training Program",
@@ -14,7 +13,6 @@ export const education: Education[] = [
   },
   {
     id: "tu-delft",
-    lines: ["B", "D"],
     institution: "Delft University of Technology",
     website: "https://www.tudelft.nl/en/",
     degree: "BSc Computer Science and Engineering",
@@ -26,7 +24,6 @@ export const education: Education[] = [
   },
   {
     id: "vinschool",
-    lines: [],
     institution: "Vinschool The Harmony",
     website: "https://vinschool.edu.vn/en/home-page/",
     degree: "Cambridge International A Levels",
