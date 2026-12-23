@@ -7,7 +7,7 @@ const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass", dis
 
 const title = "Cao Minh Nguyen, backend software engineer";
 const description =
-  "TU Delft Computer Science graduate (cum laude) with four software internships. See my backend and AI projects, experience and CV.";
+  "I'm a Computer Science graduate from TU Delft, with experience building reliable backend systems, full-stack web applications with AI workflows, and cloud-based services.";
 
 export const metadata: Metadata = {
   title,
