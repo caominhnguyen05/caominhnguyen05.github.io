@@ -33,12 +33,18 @@ main:focus { outline: none; }
 
 .container { width: min(1264px, calc(100% - 2 * var(--page-margin))); max-width: none; margin-inline: auto; }
 .section { padding-top: clamp(56px, 7vw, 96px); scroll-margin-top: calc(-1 * clamp(28px, 4vw, 60px)); }
+/* Section titles are styled as station signs */
 .section > h2 {
+  width: fit-content;
   margin-bottom: clamp(24px, 3vw, 40px);
-  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  padding: .18em .45em .12em;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(2rem, 3.6vw, 3rem);
   font-weight: 800;
-  letter-spacing: -.03em;
-  line-height: 1;
+  letter-spacing: -.02em;
+  line-height: 1.1;
 }
 #education { padding-bottom: 32px; }
 

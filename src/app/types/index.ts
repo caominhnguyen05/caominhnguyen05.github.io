@@ -15,7 +15,7 @@ export interface Education extends Stop {
 export interface Experience extends Stop {
   role: string;
   company: string;
-  companyUrl: string;
+  companyUrl?: string;
   location: string;
   period: string;
   /** Wrap the words a skimming reader should catch in **double asterisks**. */

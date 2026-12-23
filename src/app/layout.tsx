@@ -5,7 +5,7 @@ import "./components/shared.css";
 
 const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass", display: "swap" });
 
-const title = "Cao Minh Nguyen, backend software engineer";
+const title = "Cao Minh Nguyen | AI & Backend Engineer";
 const description =
   "I'm a Computer Science graduate from TU Delft, with experience building reliable backend systems, full-stack web applications with AI workflows, and cloud-based services.";
 

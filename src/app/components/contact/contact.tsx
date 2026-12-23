@@ -8,10 +8,6 @@ export default function Contact() {
         {/* The line down the page ends here. */}
         <span className="contact-line" aria-hidden="true" />
         <h2 id="contact-heading">Let&apos;s connect</h2>
-        <p>
-          I&apos;m looking for a graduate or junior software engineering role in the Netherlands
-          or elsewhere in Europe. Email is the quickest way to reach me.
-        </p>
         <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
         <div className="contact-links">
           <a className="button button-primary" href={profile.cv} target="_blank" rel="noopener noreferrer">View my CV</a>

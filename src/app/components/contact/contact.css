@@ -3,7 +3,6 @@
 .contact-line { position: absolute; top: 0; left: 8px; width: 4px; height: calc(96px + .5 * clamp(2.5rem, 6.4vw, 5.75rem)); background: var(--ink); }
 .contact-line::after { content: ""; position: absolute; bottom: -16px; left: -14px; width: 32px; height: 32px; border: 6px solid var(--ink); border-radius: 50%; background: #fff; }
 .contact h2 { font-size: clamp(2.5rem, 6.4vw, 5.75rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
-.contact p { max-width: 56ch; margin-top: 22px; font-size: 1.25rem; line-height: 1.5; }
 .contact-email {
   display: inline-block;
   margin-top: 24px;

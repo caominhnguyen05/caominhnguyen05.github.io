@@ -1,0 +1,4 @@
+.skills div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2px clamp(28px, 4vw, 64px); padding-block: 12px; border-top: 1px solid var(--rule); font-size: 1.125rem; line-height: 1.45; }
+.skills div:last-child { border-bottom: 1px solid var(--rule); }
+.skills dt { font-weight: 700; }
+@media (max-width: 760px) { .skills div { grid-template-columns: minmax(0, 1fr); } }

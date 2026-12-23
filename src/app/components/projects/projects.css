@@ -27,7 +27,9 @@
   right: 0;
   display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  min-width: 112px;
   min-height: 44px;
   padding-inline: 16px 12px;
   border: 2px solid var(--ink);
@@ -39,6 +41,7 @@
 .project-toggle svg { font-size: 1.25rem; transition: transform .25s; }
 .project-row:hover .project-toggle, [data-state="open"] > .project-row .project-toggle { background: var(--ink); color: #fff; }
 [data-state="open"] > .project-row .project-toggle svg { transform: rotate(180deg); }
+[data-state="open"] > .project-row .when-closed, [data-state="closed"] > .project-row .when-open { display: none; }
 .project-summary { max-width: 62ch; margin-top: 10px; font-size: 1.125rem; line-height: 1.5; }
 .project-result { max-width: 62ch; margin-top: 6px; font-size: 1.125rem; font-weight: 700; line-height: 1.45; }
 .project-stack { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 14px; color: var(--muted); }
@@ -59,7 +62,7 @@
 .built-with dt { color: var(--muted); }
 .built-with dd { font-weight: 650; }
 .languages { display: flex; flex-wrap: wrap; gap: 6px; }
-.languages span { padding: 3px 12px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 700; }
+.languages span { padding: 3px 12px; border-radius: 6px; background: var(--wash); font-weight: 700; }
 .project .points { margin-top: 18px; }
 
 .project-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; }
@@ -95,14 +98,16 @@
 
 @media (max-width: 960px) {
   .project-row { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-right: 0; }
-  .project-trigger { padding-right: 60px; }
-  .project-toggle { padding-inline: 10px; }
-  .project-toggle span { display: none; }
+  .project-trigger { padding-right: 128px; }
   .project-thumb { max-width: 480px; }
   .project-panel { grid-template-columns: minmax(0, 1fr); }
   .project-media { order: -1; }
 }
 @media (max-width: 560px) {
+  /* The button moves below the text, so titles keep the full width */
+  .project-row { padding-bottom: 88px; }
+  .project-trigger { padding-right: 0; }
+  .project-toggle { top: auto; bottom: 24px; right: auto; left: 0; }
   .built-with div { grid-template-columns: 5.5rem minmax(0, 1fr); }
   .languages span { padding-inline: 9px; }
   .chart dl div { grid-template-columns: minmax(0, 1fr); gap: 4px; }

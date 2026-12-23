@@ -65,7 +65,8 @@ function ProjectEntry({ project }: { project: Project }) {
             <AccordionTrigger className="project-trigger">
               {project.title}
               <span className="project-toggle" aria-hidden="true">
-                <span>Details</span>
+                <span className="when-closed">Details</span>
+                <span className="when-open">Hide</span>
                 <FiChevronDown />
               </span>
             </AccordionTrigger>

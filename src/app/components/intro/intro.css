@@ -1,23 +1,33 @@
-.hero { padding-block: calc(var(--nav-height) + clamp(36px, 9vh, 104px)) clamp(16px, 3vw, 40px); }
-.hero h1 {
-  font-size: clamp(min(10vw, 2.6rem), 5vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -.035em;
-  line-height: 1.04;
-  text-wrap: balance;
+.hero {
+  --hero-top: calc(var(--nav-height) + clamp(36px, 7vh, 80px));
+  --hero-size: clamp(min(9vw, 2.6rem), 5vw, 4.5rem);
 }
-.hero-name { white-space: nowrap; }
 .hero-inner {
+  position: relative;
   display: grid;
-  grid-template: "lead more" auto "actions more" 1fr / minmax(0, 5fr) minmax(0, 6fr);
-  gap: 28px clamp(32px, 5vw, 80px);
-  margin-top: clamp(24px, 5vh, 56px);
+  grid-template:
+    "head photo" auto
+    "lead photo" auto
+    "actions photo" auto
+    "more photo" 1fr / minmax(0, 7fr) minmax(0, 4fr);
+  column-gap: clamp(32px, 5vw, 80px);
+  padding: var(--hero-top) 0 clamp(16px, 3vw, 40px) var(--rail-gap);
 }
-.hero-lead { grid-area: lead; font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 600; line-height: 1.32; }
-.hero-more { grid-area: more; display: grid; align-content: start; gap: 14px; max-width: 64ch; font-size: 1.125rem; line-height: 1.55; }
-.hero-more strong { font-weight: 700; }
-.hero-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-content: start; gap: 10px; }
-/* On small screens the buttons come before the longer text, so the CV stays in the first view */
-@media (max-width: 860px) {
-  .hero-inner { grid-template: "lead" auto "actions" auto "more" auto / minmax(0, 1fr); gap: 22px; }
+/* The first stop is level with the first line of the name */
+.hero-line { position: absolute; top: calc(var(--hero-top) + .52 * var(--hero-size)); bottom: 0; left: 8px; width: 4px; background: var(--ink); }
+.hero-line::before { content: ""; position: absolute; top: -16px; left: -14px; width: 32px; height: 32px; border: 6px solid var(--ink); border-radius: 50%; background: var(--signal); }
+
+.hero-head { grid-area: head; }
+.hero h1 { font-size: var(--hero-size); font-weight: 800; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+.hero-name { white-space: nowrap; }
+.hero-role { margin-top: 12px; font-size: clamp(1.35rem, 2.3vw, 2rem); font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
+.hero-lead { grid-area: lead; max-width: 56ch; margin-top: 22px; font-size: clamp(1.15rem, 1.5vw, 1.35rem); font-weight: 500; line-height: 1.45; }
+.hero-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.hero-more { grid-area: more; display: grid; align-content: start; gap: 12px; max-width: 64ch; margin-top: 28px; color: var(--muted); font-size: 1.125rem; line-height: 1.55; }
+.hero-more strong { color: var(--ink); font-weight: 700; }
+.hero-photo { grid-area: photo; width: 100%; height: auto; border-radius: 8px; }
+
+@media (max-width: 760px) {
+  .hero-inner { grid-template: "head" auto "lead" auto "actions" auto "more" auto "photo" auto / minmax(0, 1fr); }
+  .hero-photo { max-width: 260px; margin-top: 28px; }
 }

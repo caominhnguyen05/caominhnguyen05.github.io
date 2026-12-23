@@ -35,7 +35,7 @@ test("nothing overflows sideways", async ({ page }) => {
 test("name, role and CV are visible without scrolling", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByText("TU Delft Computer Science graduate")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText("AI Engineer Intern @ Vinsmart Future", { exact: true })).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole("link", { name: "View my CV" }).first()).toBeInViewport({ ratio: 1 });
 });
 
@@ -60,7 +60,7 @@ test("the small-screen menu opens, closes and navigates", async ({ page, isMobil
 
 test("About comes first and the navigation follows the page order", async ({ page }) => {
   await page.goto("/");
-  const order = ["about", "experience", "projects", "education", "contact"];
+  const order = ["about", "experience", "projects", "skills", "education", "contact"];
   expect(await page.evaluate(() => [...document.querySelectorAll("main section[id]:not(#intro)")].map((s) => s.id))).toEqual(order);
   expect(await page.evaluate(() => [...document.querySelectorAll(".nav-route a")].map((a) => a.getAttribute("href")!.slice(1)))).toEqual(order);
 });

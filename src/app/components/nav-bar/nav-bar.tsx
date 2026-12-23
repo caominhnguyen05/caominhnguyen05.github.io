@@ -6,7 +6,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { FiMenu, FiX } from "react-icons/fi";
 import { profile } from "../../data/profile";
 
-const sections = ["About", "Experience", "Projects", "Education", "Contact"];
+const sections = ["About", "Experience", "Projects", "Skills", "Education", "Contact"];
 
 export default function Navbar() {
   const [active, setActive] = useState("");

@@ -2,6 +2,16 @@ import { Experience } from "../types";
 
 export const experiences: Experience[] = [
   {
+    id: "vinsmart-future",
+    role: "AI Engineer Intern",
+    company: "Vinsmart Future",
+    companyUrl: "https://www.linkedin.com/company/vinsmart-future",
+    location: "Hanoi, Vietnam",
+    period: "Dec 2026 – present",
+    points: [],
+    stack: [],
+  },
+  {
     id: "fpt-2026",
     role: "Backend Engineer Intern",
     company: "FPT Software",

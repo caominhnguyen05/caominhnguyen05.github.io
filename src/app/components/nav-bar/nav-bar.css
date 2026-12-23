@@ -4,7 +4,7 @@
 
 /* The navigation is a small line of its own: each section is a stop */
 .nav-route { position: relative; display: flex; }
-.nav-route::before { content: ""; position: absolute; bottom: 9px; left: 10%; right: 10%; height: 3px; background: var(--ink); }
+.nav-route::before { content: ""; position: absolute; bottom: 9px; left: 52px; right: 52px; height: 3px; background: var(--ink); }
 .nav-route a { position: relative; display: grid; justify-items: center; width: 104px; min-height: 52px; padding-top: 6px; font-weight: 600; }
 .nav-route a::after {
   content: "";
