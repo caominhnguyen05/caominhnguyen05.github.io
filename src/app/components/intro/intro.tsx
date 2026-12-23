@@ -13,28 +13,21 @@ export default function Intro() {
           </p>
           <div className="hero-more">
             <p>
-              Across <strong>four software internships</strong>, I&apos;ve worked on medical equipment
-              and healthcare platforms at <strong>FPT Software</strong>, a business process dashboard
-              at <strong>RET</strong>, Rotterdam&apos;s public transport operator, and ticketing and
-              payments at <strong>Dizconto</strong>. I was also a teaching assistant for Big Data
-              Processing at <strong>TU Delft</strong>.
-            </p>
-            <p>
-              I&apos;m interested in backend development and in using AI to build and test software,
-              which was the subject of my bachelor&apos;s thesis. I&apos;m now working on AI agents and
-              evaluation in VinUniversity&apos;s Applied AI Training Program.
+              I&apos;ve done <strong>four software internships</strong>, including at{" "}
+              <strong>FPT Software</strong> and <strong>RET</strong>, Rotterdam&apos;s public
+              transport operator.
             </p>
             <p>
               I&apos;m looking for a <strong>graduate or junior software engineering role</strong> in
-              the Netherlands or elsewhere in Europe.
+              the Netherlands or elsewhere in Europe, with an interest in backend development and AI.
             </p>
           </div>
           <div className="hero-actions">
             <a className="button button-primary" href={profile.cv} target="_blank" rel="noopener noreferrer">
               View my CV
             </a>
-            <a className="button button-outline" href={`mailto:${profile.email}`}>
-              Email me
+            <a className="button button-outline" href="#projects">
+              My projects
             </a>
           </div>
         </div>

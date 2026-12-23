@@ -15,9 +15,9 @@ export default function Home() {
       <main id="main-content" tabIndex={-1}>
         <Intro />
         <Track>
+          <About />
           <Experience />
           <Projects />
-          <About />
           <Education />
         </Track>
         <Contact />

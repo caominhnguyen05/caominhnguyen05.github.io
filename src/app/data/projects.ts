@@ -1,16 +1,16 @@
 import { Project } from "../types";
 
-export const featuredProjects: Project[] = [
+export const projects: Project[] = [
   {
     id: "ultrasound-assistant",
     title: "AI Ultrasound Reporting Assistant",
     period: "Dec 2026",
     summary:
       "A doctor dictates heart-scan findings and gets a completed report to check, correct and download as a Word file.",
+    result: "Filled 53 of 56 fields correctly across three synthetic test exams.",
     points: [
       "A solo project: I designed, built and deployed all of it, from speech-to-text to document export.",
       "Every value links back to the words it came from, and anything unverified is **flagged for the doctor**.",
-      "Filled **53 of 56 fields** correctly across three synthetic test exams.",
     ],
     languages: ["TypeScript", "Python"],
     tools: [
@@ -35,9 +35,10 @@ export const featuredProjects: Project[] = [
     period: "Nov – Dec 2026",
     summary:
       "A team project that plans a week of meals for people with diabetes. A clinician reviews every plan before the patient sees it.",
+    result: "Raised the share of plans that meet every requirement from 53% to 92%.",
     points: [
       "Redesigned planning so the LLM picks the dishes and a mathematical optimiser fixes portions and limits.",
-      "That raised the pass rate from **53% to 92%** and made each valid plan about **59 times cheaper**.",
+      "That also made each valid plan about **59 times cheaper**.",
       "Built the patient and clinician screens for planning, weekly tracking and approval.",
     ],
     languages: ["Python", "TypeScript"],
@@ -68,11 +69,11 @@ export const featuredProjects: Project[] = [
     title: "Can LLMs write useful tests for Java libraries?",
     period: "Bachelor's thesis, Apr – Jun 2026",
     summary:
-      "A Python pipeline that generates, runs and repairs unit tests for released Java libraries. Graded 8.5/10.",
+      "A Python pipeline that generates, runs and repairs unit tests for released Java libraries.",
+    result: "Graded 8.5/10. Beat EvoSuite, an established test generator, on median line coverage.",
     points: [
       "Tested **34 libraries and 350 classes** from Maven Central.",
       "Feeding compiler errors back to a local model raised compilation success from **44% to 58%** in a 20-library pilot.",
-      "With a stronger model, the pipeline beat EvoSuite, an established test generator, on median line coverage.",
     ],
     languages: ["Python", "Java"],
     tools: [
@@ -101,15 +102,13 @@ export const featuredProjects: Project[] = [
       ],
     },
   },
-];
-
-export const moreProjects: Project[] = [
   {
     id: "support-agent",
     title: "Support Triage Agent",
     period: "May 2026",
     summary:
-      "Answers support tickets from 150+ help articles and passes sensitive or uncertain ones to a person. Top 30% of 1,349 entrants in a HackerRank hackathon.",
+      "Answers support tickets from 150+ help articles and passes sensitive or uncertain ones to a person.",
+    result: "Top 30% of 1,349 entrants in a HackerRank hackathon.",
     languages: ["Python"],
     tools: [
       ["AI", "OpenAI, RAG, scikit-learn"],

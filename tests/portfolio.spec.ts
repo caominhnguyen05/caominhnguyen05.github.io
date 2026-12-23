@@ -58,14 +58,59 @@ test("the small-screen menu opens, closes and navigates", async ({ page, isMobil
   await expect(page.locator("#mobile-navigation")).toBeHidden();
 });
 
-test("every project shows a loaded picture and its languages", async ({ page }) => {
+test("About comes first and the navigation follows the page order", async ({ page }) => {
+  await page.goto("/");
+  const order = ["about", "experience", "projects", "education", "contact"];
+  expect(await page.evaluate(() => [...document.querySelectorAll("main section[id]:not(#intro)")].map((s) => s.id))).toEqual(order);
+  expect(await page.evaluate(() => [...document.querySelectorAll(".nav-route a")].map((a) => a.getAttribute("href")!.slice(1)))).toEqual(order);
+});
+
+test("the intro button goes to the projects", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "My projects" }).click();
+  await expect(page.locator("#projects-heading")).toBeInViewport();
+});
+
+test("a closed project still shows its picture, summary and languages", async ({ page }) => {
   await page.goto("/");
   const projects = page.locator("#projects article");
   await expect(projects).toHaveCount(6);
   for (const project of await projects.all()) {
-    const picture = project.locator(".shot img");
+    await expect(project.getByRole("button")).toHaveAttribute("aria-expanded", "false");
+    await expect(project.locator(".project-panel")).toBeHidden();
+    await expect(project.locator(".project-summary")).toBeVisible();
+    await expect(project.locator(".languages span").first()).toBeVisible();
+    const picture = project.locator(".project-thumb img");
     await picture.scrollIntoViewIfNeeded();
     await expect.poll(() => picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
-    await expect(project.locator(".languages span").first()).toBeVisible();
   }
+});
+
+test("projects open and close on their own, by click and by keyboard", async ({ page }) => {
+  await page.goto("/");
+  const thesis = page.locator("#thesis");
+  const nutrition = page.locator("#nutrition-assistant");
+  const paper = thesis.getByRole("link", { name: /^Paper/ });
+
+  // Anywhere on the row works, not only the title
+  await thesis.locator(".project-summary").click({ force: true });
+  await expect(paper).toBeVisible();
+  await expect(thesis.locator(".shot img")).toBeVisible();
+  await expect(thesis.locator(".project-thumb")).toBeHidden();
+
+  await nutrition.getByRole("button").focus();
+  await page.keyboard.press("Enter");
+  await expect(nutrition.locator(".chart")).toBeVisible();
+  await expect(paper).toBeVisible();
+
+  await thesis.getByRole("button").click();
+  await expect(paper).toBeHidden();
+  await expect(nutrition.locator(".chart")).toBeVisible();
+});
+
+test("nothing overflows with every project open", async ({ page }) => {
+  await page.goto("/");
+  for (const button of await page.locator("#projects article button").all()) await button.click();
+  await expect(page.locator("#bill-splitter .project-links")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });

@@ -1,6 +1,8 @@
 import "./projects.css";
 import Image from "next/image";
-import { featuredProjects, moreProjects } from "../../data/projects";
+import { FiChevronDown } from "react-icons/fi";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { projects } from "../../data/projects";
 import type { Project, ResultChart } from "../../types";
 import Emphasis from "../emphasis";
 import Stop from "../track/stop";
@@ -43,43 +45,70 @@ function Chart({ chart }: { chart: ResultChart }) {
   );
 }
 
-function ProjectEntry({ project, compact }: { project: Project; compact?: boolean }) {
+function Picture({ image, thumbnail }: { image: Project["image"]; thumbnail?: boolean }) {
+  return (
+    <div className={image.width / image.height < 1.3 ? "shot-frame shot-frame--window" : "shot-frame"}>
+      <Image src={image.src} alt={thumbnail ? "" : image.alt} width={image.width} height={image.height} />
+    </div>
+  );
+}
+
+/** Closed, a project shows what it is, its main result and its stack. Opening it adds the rest below. */
+function ProjectEntry({ project }: { project: Project }) {
   const { image } = project;
   return (
-    <article className={compact ? "project project--compact" : "project"} id={project.id}>
-      <Stop />
-      <header className="project-head">
-        <h3>{project.title}</h3>
-        <p className="stop-meta">{project.period}</p>
-        <p className="project-summary">{project.summary}</p>
-      </header>
-      <div className="project-media">
-        <figure className="shot">
-          <div className={image.width / image.height < 1.3 ? "shot-frame shot-frame--window" : "shot-frame"}>
-            <Image src={image.src} alt={image.alt} width={image.width} height={image.height} />
+    <AccordionItem value={project.id} asChild>
+      <article className="project" id={project.id}>
+        <Stop />
+        <div className="project-row">
+          <div>
+            <AccordionTrigger className="project-trigger">
+              {project.title}
+              <span className="project-toggle" aria-hidden="true">
+                <span>Details</span>
+                <FiChevronDown />
+              </span>
+            </AccordionTrigger>
+            <p className="stop-meta">{project.period}</p>
+            <p className="project-summary">{project.summary}</p>
+            {project.result && <p className="project-result">{project.result}</p>}
+            <p className="project-stack">
+              <span className="languages">
+                {project.languages.map((language) => <span key={language}>{language}</span>)}
+              </span>
+              <span>{project.tools[0][1]}</span>
+            </p>
           </div>
-          {image.caption && <figcaption>{image.caption}</figcaption>}
-        </figure>
-        {project.chart && <Chart chart={project.chart} />}
-      </div>
-      <div className="project-body">
-        <BuiltWith project={project} />
-        {project.points && (
-          <ul className="points">
-            {project.points.map((point) => <li key={point}><Emphasis text={point} /></li>)}
-          </ul>
-        )}
-        {project.links.length > 0 && (
-          <p className="project-links">
-            {project.links.map(({ label, href }) => (
-              <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${project.title}`}>
-                {label}
-              </a>
-            ))}
-          </p>
-        )}
-      </div>
-    </article>
+          <div className="project-thumb"><Picture image={image} thumbnail /></div>
+        </div>
+        <AccordionContent className="project-panel">
+          <div className="project-body">
+            <BuiltWith project={project} />
+            {project.points && (
+              <ul className="points">
+                {project.points.map((point) => <li key={point}><Emphasis text={point} /></li>)}
+              </ul>
+            )}
+            {project.links.length > 0 && (
+              <p className="project-links">
+                {project.links.map(({ label, href }) => (
+                  <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${project.title}`}>
+                    {label}
+                  </a>
+                ))}
+              </p>
+            )}
+          </div>
+          <div className="project-media">
+            <figure className="shot">
+              <Picture image={image} />
+              {image.caption && <figcaption>{image.caption}</figcaption>}
+            </figure>
+            {project.chart && <Chart chart={project.chart} />}
+          </div>
+        </AccordionContent>
+      </article>
+    </AccordionItem>
   );
 }
 
@@ -87,8 +116,9 @@ export default function Projects() {
   return (
     <section id="projects" className="section" aria-labelledby="projects-heading">
       <h2 id="projects-heading">Projects</h2>
-      {featuredProjects.map((project) => <ProjectEntry key={project.id} project={project} />)}
-      {moreProjects.map((project) => <ProjectEntry key={project.id} project={project} compact />)}
+      <Accordion type="multiple">
+        {projects.map((project) => <ProjectEntry key={project.id} project={project} />)}
+      </Accordion>
     </section>
   );
 }

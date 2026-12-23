@@ -1,9 +1,9 @@
 .hero { padding-block: calc(var(--nav-height) + clamp(36px, 9vh, 104px)) clamp(16px, 3vw, 40px); }
 .hero h1 {
-  font-size: clamp(2.75rem, 7.3vw, 6.75rem);
+  font-size: clamp(min(10vw, 2.6rem), 5vw, 4.5rem);
   font-weight: 800;
   letter-spacing: -.035em;
-  line-height: .98;
+  line-height: 1.04;
   text-wrap: balance;
 }
 .hero-name { white-space: nowrap; }
@@ -14,11 +14,10 @@
   margin-top: clamp(24px, 5vh, 56px);
 }
 .hero-lead { grid-area: lead; font-size: clamp(1.3rem, 2vw, 1.75rem); font-weight: 600; line-height: 1.32; }
-.hero-more { grid-area: more; display: grid; gap: 14px; max-width: 64ch; font-size: 1.125rem; line-height: 1.55; }
+.hero-more { grid-area: more; display: grid; align-content: start; gap: 14px; max-width: 64ch; font-size: 1.125rem; line-height: 1.55; }
 .hero-more strong { font-weight: 700; }
 .hero-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-content: start; gap: 10px; }
 /* On small screens the buttons come before the longer text, so the CV stays in the first view */
 @media (max-width: 860px) {
-  .hero h1 { font-size: min(10.8vw, 5rem); }
   .hero-inner { grid-template: "lead" auto "actions" auto "more" auto / minmax(0, 1fr); gap: 22px; }
 }

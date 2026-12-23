@@ -38,10 +38,12 @@ export interface Project extends Stop {
   title: string;
   period: string;
   summary: string;
+  /** The one outcome to show while the project is closed. */
+  result?: string;
   points?: string[];
   /** Shown first, as solid chips: the quickest thing to scan for. */
   languages: string[];
-  /** The rest of the stack, grouped, e.g. ["Data", "PostgreSQL"]. */
+  /** The rest of the stack, grouped, e.g. ["Data", "PostgreSQL"]. A closed project shows the first group. */
   tools: [group: string, names: string][];
   links: ProjectLink[];
   image: { src: string; alt: string; width: number; height: number; caption?: string };
