@@ -1,104 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --p-bg: #f8f7f3;
-  --p-surface: #e9edf2;
-  --p-ink: #141b22;
-  --p-muted: #4c5762;
-  --p-accent: #164d91;
-  --p-accent-ink: #f8f7f3;
-  --p-action: #164d91;
-  --p-action-ink: #f8f7f3;
-  --p-inv-bg: #141b22;
-  --p-inv-surface: #21282e;
-  --p-inv-ink: #f8f7f3;
-  --p-inv-muted: #989b9c;
-  --p-inv-accent: #f8f7f3;
-  --p-inv-accent-ink: #141b22;
-  --p-inv-action: #f8f7f3;
-  --p-inv-action-ink: #141b22;
-  --bg: var(--p-bg);
-  --surface: var(--p-surface);
-  --ink: var(--p-ink);
-  --muted: #414d59;
-  --accent: var(--p-accent);
-  --action: var(--p-action);
-  --line: #d1d5d8;
-  --line-strong: #aeb7c0;
-  --ring: var(--accent);
-  --radius: 12px;
-  --nav-height: 70px;
-  --gutter: 24px;
-  --page-margin: clamp(20px, 5.5vw, 96px);
-  --section-pad: clamp(60px, 6vw, 80px);
-  --screen: 100svh;
-  --padb: 24px;
-  --display-weight: 400;
-  --display-tracking: -.045em;
+  --bg: #f6f9fc;
+  --wash: #e6edf6;
+  --rule: #c9d4e3;
+  --ink: #0a1f44;
+  --muted: #475673;
+  /* The three lines; checked for colour-blind separation as a set */
+  --line-a: #e0402f;
+  --line-b: #1261d6;
+  --line-d: #00936b;
+  /* Dutch railway signage yellow, kept for the next stop */
+  --signal: #ffc917;
+  --nav-height: 68px;
+  --page-margin: clamp(20px, 5vw, 88px);
 }
 
-@theme inline {
-  --font-sans: var(--font-inter);
-  --color-background: var(--bg);
-  --color-foreground: var(--ink);
-  --color-primary: var(--accent);
-  --color-primary-foreground: var(--p-accent-ink);
-  --color-secondary: var(--surface);
-  --color-secondary-foreground: var(--ink);
-  --color-accent: var(--surface);
-  --color-accent-foreground: var(--accent);
-  --color-ring: var(--ring);
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-height);
-}
-
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 28px); }
 body {
-  --font-display: var(--font-heading), Georgia, serif;
-  --t-h2: clamp(2.55rem, 6.3vw, 6rem);
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-inter), Arial, sans-serif;
+  font-family: var(--font-overpass), "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
 }
-
-button, a { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; }
-::selection { background: #cbdcf1; color: var(--ink); }
-:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
-main:focus-visible { outline-offset: -3px; }
+::selection { background: var(--signal); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--line-b); outline-offset: 3px; }
+main:focus { outline: none; }
 
-.container {
-  width: min(1248px, calc(100% - 2 * var(--page-margin)));
-  max-width: none;
-  margin-inline: auto;
+.container { width: min(1264px, calc(100% - 2 * var(--page-margin))); max-width: none; margin-inline: auto; }
+.section { padding-top: clamp(56px, 7vw, 96px); scroll-margin-top: calc(-1 * clamp(28px, 4vw, 60px)); }
+.section > h2 {
+  margin-bottom: clamp(24px, 3vw, 40px);
+  font-size: clamp(2.25rem, 4.4vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1;
 }
-
-.section {
-  min-height: var(--screen);
-  padding-block: max(var(--section-pad), calc(var(--nav-height) + 16px)) var(--section-pad);
-  border-top: 1px solid var(--line);
-}
-
-.mono { font-family: ui-monospace, Consolas, monospace; }
-
-@media (min-width: 1280px) {
-  #projects, #experience { min-height: calc(2 * var(--screen)); }
-}
-
-@media (max-width: 640px) {
-  :root { --nav-height: 64px; --gutter: 16px; }
-}
-
-@media (max-width: 420px) {
-  #experience { min-height: calc(2 * var(--screen)); }
-}
+#education { padding-bottom: 32px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

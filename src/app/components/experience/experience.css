@@ -1,79 +1,17 @@
-.experience-section { background: var(--surface); }
-.experience-header { grid-column: span 7; }
-.experience-content { grid-column: span 5; }
-.experience-item {
+/* Shared by every stop on the track: roles, smaller projects and degrees */
+.stop-row {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--gutter);
-  align-items: center;
-  padding-block: clamp(22px, 3vw, 40px);
-  border-top: 1px solid var(--line-strong);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px clamp(28px, 4vw, 64px);
+  padding-block: 10px clamp(36px, 4.5vw, 56px);
 }
-.experience-item:last-child { border-bottom: 1px solid var(--line-strong); }
-.experience-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  margin-bottom: 12px;
-  font-size: .86rem;
-}
-.experience-date { color: var(--accent); font-weight: 600; }
-.experience-type { color: var(--muted); }
-.experience-role {
-  font-size: clamp(1.35rem, 2.55vw, 2.35rem);
-  font-weight: 600;
-  letter-spacing: -.045em;
-  line-height: 1.15;
-}
-.experience-company {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  color: var(--accent);
-  font-size: .94rem;
-}
-.experience-company:hover { text-decoration: underline; text-underline-offset: 4px; }
-.experience-details ul {
-  display: grid;
-  gap: 4px;
-  list-style: disc;
-  padding-left: 18px;
-  color: var(--muted);
-  font-size: .94rem;
-  line-height: 1.65;
-}
-.experience-details li::marker { color: var(--accent); }
-.experience-technologies { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.experience-technologies li {
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--muted);
-  font-size: .75rem;
-}
-.experience-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-@media (min-width: 1280px) {
-  .experience-section { display: grid; }
-  .experience-section > .wrap { display: flex; flex-direction: column; }
-  .experience-list { display: grid; grid-auto-rows: 1fr; flex: 1; }
-}
-@media (min-width: 641px) and (max-width: 900px) {
-  .experience-header { grid-column: span 5; }
-  .experience-content { grid-column: span 7; }
-}
-@media (max-width: 640px) {
-  .experience-section { padding-bottom: 48px; }
-  .experience-item { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 18px; }
-  .experience-header, .experience-content { grid-column: auto; }
-  .experience-meta { margin-bottom: 8px; }
-  .experience-details ul { gap: 3px; font-size: .875rem; }
-  .experience-technologies { margin-top: 12px; }
-}
+.stop-row h3 { font-size: 1.5rem; font-weight: 750; letter-spacing: -.015em; line-height: 1.2; }
+.stop-org { margin-top: 5px; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+.stop-org a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+.stop-org a:hover { text-decoration-color: currentColor; }
+.stop-meta { margin-top: 6px; color: var(--muted); line-height: 1.5; }
+.points { display: grid; gap: 10px; max-width: 64ch; font-size: 1.125rem; line-height: 1.5; }
+.points strong { font-weight: 750; }
+.stack { margin-top: 14px; color: var(--muted); }
+@media (max-width: 900px) { .stop-row { grid-template-columns: minmax(0, 1fr); } }

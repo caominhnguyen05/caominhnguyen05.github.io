@@ -1,131 +1,37 @@
 import "./about.css";
-import {
-  Aws,
-  DjangoIcon,
-  DockerIcon,
-  GitIcon,
-  Java,
-  Scala,
-  Javascript,
-  Nestjs,
-  NextjsIcon,
-  Postgresql,
-  Python,
-  SpringIcon,
-  TypescriptIcon,
-  GithubIcon,
-  _React as ReactIcon,
-  AwsLambda,
-  AwsApiGateway,
-  Gitlab,
-  AwsCognito,
-} from "@dev.icons/react";
-import SectionHeading from "../section-heading/section-heading";
+import Image from "next/image";
 
-const skillGroups = [
-  {
-    label: "Languages",
-    skills: [
-      { name: "Java", Icon: Java },
-      { name: "Python", Icon: Python },
-      { name: "TypeScript", Icon: TypescriptIcon },
-      { name: "JavaScript", Icon: Javascript },
-      { name: "Scala", Icon: Scala },
-    ],
-  },
-  {
-    label: "Frameworks",
-    skills: [
-      { name: "Spring Boot", Icon: SpringIcon },
-      { name: "React", Icon: ReactIcon },
-      { name: "Next.js", Icon: NextjsIcon },
-      { name: "NestJS", Icon: Nestjs },
-      { name: "Django", Icon: DjangoIcon },
-    ],
-  },
-  {
-    label: "Tools & infrastructure",
-    skills: [
-      { name: "AWS", Icon: Aws },
-      { name: "Amazon API Gateway", Icon: AwsApiGateway },
-      { name: "AWS Lambda", Icon: AwsLambda },
-      { name: "Amazon Cognito", Icon: AwsCognito },
-      { name: "PostgreSQL", Icon: Postgresql },
-      { name: "Docker", Icon: DockerIcon },
-      { name: "Git", Icon: GitIcon },
-      { name: "GitHub", Icon: GithubIcon },
-      { name: "GitLab", Icon: Gitlab },
-    ],
-  },
+const skills = [
+  ["Languages", "Java, Python, TypeScript, JavaScript, SQL, Scala"],
+  ["Backend", "Spring Boot, NestJS, Node.js, FastAPI, REST APIs, microservices"],
+  ["Data", "PostgreSQL, DynamoDB, Apache Spark, Apache Flink"],
+  ["Cloud and tools", "AWS, Docker, CI/CD, Git, Linux"],
+  ["AI", "Agents, RAG, embeddings, evaluation, guardrails"],
+  ["Frontend", "React, Next.js"],
+  ["Spoken", "English (IELTS 7.5), Vietnamese (native)"],
 ];
 
 export default function About() {
   return (
-    <section
-      id="about"
-      className="section"
-      aria-labelledby="about-heading"
-    >
-      <div className="container wrap">
-        <SectionHeading id="about-heading" title="a little about me." />
-        <div className="about-grid">
-          <div className="about-copy">
-            <p>
-              I&apos;m a{" "}
-              <strong>Computer Science and Engineering graduate</strong> from{" "}
-              <strong>TU Delft</strong>, where I graduated{" "}
-              <strong>cum laude</strong> with a specialization in Data. I&apos;m
-              passionate about building reliable, scalable software that solves
-              real-world problems.
-            </p>
-
-            <p>
-              Through internships at{" "}
-              <strong>FPT Software, RET, and Dizconto</strong>, I&apos;ve gained
-              hands-on experience in <strong>backend development</strong>, REST
-              APIs, and full-stack applications across healthcare, transportation,
-              and event ticketing, using technologies such as Java, Spring Boot,
-              PostgreSQL, and AWS.
-            </p>
-
-            <p>
-              I&apos;m particularly interested in{" "}
-              <strong>AI-assisted software engineering</strong>. For my
-              bachelor&apos;s thesis, I explored{" "}
-              <strong>LLM-based test generation</strong> for Java libraries,
-              investigating how AI can improve software testing and development
-              workflows.
-            </p>
-
-            <p>
-              In my free time, I enjoy watching football, working out at the gym,
-              and travelling to explore new places and cultures.
-            </p>
-          </div>
-          <div className="skills">
-            <h3 className="eyebrow">Technical skills</h3>
-            {skillGroups.map(({ label, skills }) => (
-              <div className="skill-group" key={label}>
-                <h4>{label}</h4>
-                <div className="tag-list">
-                  {skills.map(({ name, Icon }) => (
-                    <span
-                      className="tag skill-tag inline-flex items-center gap-2"
-                      key={name}
-                    >
-                      <Icon
-                        size={16}
-                        className="shrink-0"
-                        aria-hidden="true"
-                        focusable="false"
-                      />
-                      {name}
-                    </span>
-                  ))}
-                </div>
-              </div>
+    <section id="about" className="section about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      <div className="about-grid">
+        <Image src="/profile.webp" alt="Cao Minh Nguyen" width={880} height={992} className="about-photo" />
+        <div>
+          <p className="about-lead">
+            I like backend work where correctness matters: payments that fail halfway, alerts
+            that must arrive, and AI output that has to be checked before anyone relies on it.
+          </p>
+          <p className="about-more">
+            I grew up in Vietnam and moved to Delft for my degree. Outside work I watch
+            football, go to the gym, and travel to places I haven&apos;t been.
+          </p>
+          <h3>Skills</h3>
+          <dl className="skills">
+            {skills.map(([group, list]) => (
+              <div key={group}><dt>{group}</dt><dd>{list}</dd></div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>

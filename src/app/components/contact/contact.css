@@ -1,37 +1,20 @@
-#contact .section-heading h2 { color: var(--accent); }
-.contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .68fr);
-  gap: clamp(26px, 9vw, 130px);
+.contact { background: var(--signal); }
+.contact-inner { position: relative; padding: 118px 0 72px 116px; }
+.contact-tracks { position: absolute; top: 0; left: 0; width: 48px; height: 190px; overflow: visible; }
+.contact-tracks path { fill: none; stroke-width: 6; }
+.contact-tracks circle { fill: #fff; stroke: var(--ink); stroke-width: 7; }
+.contact h2 { font-size: clamp(2.5rem, 6.4vw, 5.75rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+.contact p { max-width: 56ch; margin-top: 22px; font-size: 1.25rem; line-height: 1.5; }
+.contact-email {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: clamp(1.25rem, 2.8vw, 2.1rem);
+  font-weight: 750;
+  letter-spacing: -.015em;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
 }
-.contact-copy > p.mo-wh__text {
-  font-family: var(--font-inter), Arial, sans-serif;
-  font-size: clamp(1.25rem, 2.4vw, 2.1rem);
-  font-weight: 500;
-  letter-spacing: -.04em;
-  line-height: 1.35;
-}
-.contact-copy .mo-wh__text .mo-w:not(.is-on) { color: #536c88; }
-.contact-copy .button { margin-top: 22px; min-height: 56px; }
-.contact-links a {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) 18px;
-  align-items: center;
-  gap: 12px;
-  min-height: 72px;
-  border-top: 1px solid var(--line-strong);
-  color: var(--accent);
-}
-.contact-links a:last-child { border-bottom: 1px solid var(--line-strong); }
-.contact-label, .contact-detail { display: block; }
-.contact-label { font-size: .95rem; font-weight: 600; }
-.contact-detail { color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
-.contact-arrow { transition: transform 150ms; }
-.contact-links a:hover .contact-label { text-decoration: underline; text-underline-offset: 4px; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .contact-links a:hover .contact-arrow { transform: translate(2px, -2px); }
-}
-@media (max-width: 700px) {
-  .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .contact-copy .button { width: 100%; }
-}
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.contact .button-outline { border-color: var(--ink); }
+@media (max-width: 760px) { .contact-inner { padding: 124px 0 56px 62px; } }

@@ -1,42 +1,30 @@
 import "./experience.css";
 import { experiences } from "../../data/experiences";
-import SectionHeading from "../section-heading/section-heading";
-import { FiArrowUpRight } from "react-icons/fi";
+import Emphasis from "../emphasis";
+import Stop from "../track/stop";
 
 export default function Experience() {
   return (
-    <section id="experience" className="section experience-section" aria-labelledby="experience-heading">
-      <div className="container wrap">
-        <SectionHeading id="experience-heading" title="where i've been." />
-        <div className="experience-list">
-          {experiences.map((experience, index) => (
-            <article className="experience-item" key={`${experience.company}-${experience.role}`} aria-labelledby={`experience-role-${index}`}>
-              <header className="experience-header">
-                <div className="experience-meta">
-                  <span className="experience-date">{experience.period}</span>
-                  <span className="experience-type">{experience.type}</span>
-                </div>
-                <h3 className="experience-role" id={`experience-role-${index}`}>{experience.role}</h3>
-                <a className="experience-company" href={experience.companyUrl} target="_blank" rel="noopener noreferrer">
-                  {experience.company}
-                  <FiArrowUpRight aria-hidden="true" />
-                  <span className="experience-sr-only"> (opens in a new tab)</span>
-                </a>
-              </header>
-              <div className="experience-content">
-                <div className="experience-details">
-                  <ul>
-                    {experience.description.map((point) => <li key={point}>{point}</li>)}
-                  </ul>
-                </div>
-                <ul className="experience-technologies" aria-label="Technologies">
-                  {experience.tags.map((tag) => <li key={tag}>{tag}</li>)}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
+    <section id="experience" className="section" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">Experience</h2>
+      {experiences.map((job) => (
+        <article className="stop-row" id={job.id} key={job.id} data-lines={job.lines.join(" ")}>
+          <Stop lines={job.lines} />
+          <header>
+            <h3>{job.role}</h3>
+            <p className="stop-org">
+              <a href={job.companyUrl} target="_blank" rel="noopener noreferrer">{job.company}</a>
+            </p>
+            <p className="stop-meta">{job.period}<br />{job.location}</p>
+          </header>
+          <div>
+            <ul className="points">
+              {job.points.map((point) => <li key={point}><Emphasis text={point} /></li>)}
+            </ul>
+            <p className="stack">{job.stack.join(", ")}</p>
+          </div>
+        </article>
+      ))}
     </section>
   );
 }
